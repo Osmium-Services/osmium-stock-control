@@ -30,7 +30,7 @@ class StockOrderHooks
         $showReturn = $isRefunded && $summary['canReturn'];
         $returnedAll = $isRefunded && !$summary['canReturn'];
 
-        $cspNonce = (\class_exists(\Osmium\Core\Security::class) ? \Osmium\Core\Security::requestNonce() : \Osmium\Core\OsmiumSecurity::requestNonce()); // The panel's inline script is blocked without it
+        $cspNonce = \Osmium\Core\Security::requestNonce(); // The panel's inline script is blocked without it
 
         \ob_start();
         require __DIR__ . '/../views/stock/order-panel.phtml';
