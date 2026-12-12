@@ -31,7 +31,7 @@ class StockCsvImport
 
         foreach ($parsed['rows'] as $row) {
             $outcome = $this->applyRow($row);
-            $isError = \is_string($outcome) && \str_starts_with($outcome, 'Row ');
+            $isError = \str_starts_with($outcome, 'Row ');
             if ($isError) $result['errors'][] = $outcome;
             if (!$isError) $result[$outcome]++;
         }

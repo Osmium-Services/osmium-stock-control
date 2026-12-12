@@ -142,7 +142,7 @@ class StockLevels extends Model
     /**
      * Every live product that has a reorder level, with its figure: what the dashboard card works from
      *
-     * @return array<int, array{id: int, name: string, quantity: int, reorder_level: int}>
+     * @return array<int, array{id: int, name: string, quantity: int, reorder_level: int, on_order_qty: ?int}>
      */
     public function productsWithReorderLevel(): array
     {

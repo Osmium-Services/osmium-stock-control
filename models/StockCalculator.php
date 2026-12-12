@@ -13,7 +13,7 @@ class StockCalculator
      * Units of each product an order takes: every line takes its own product,
      * plus each part of a kit, multiplied by the line quantity.
      *
-     * @param array<int, array{product_id: int, quantity: int, parts: array<int, array{product_id: int, quantity: int}>}> $items Order items as ShopOrderService::getOrder() returns them
+     * @param array<int, array{product_id: int, quantity: int, parts?: array<int, array{product_id: int, quantity: int}>}> $items Order items as ShopOrderService::getOrder() returns them
      * @return array<int, int> Units by product id, in the order products first appear
      */
     public function unitsByProduct(array $items): array

@@ -85,7 +85,7 @@ final class StockMcpTest extends TestCase
         $calculator = new StockCalculator();
         foreach ([[10, 10, null], [11, 10, null], [0, 10, 5], [3, null, null]] as [$quantity, $level, $ordered]) {
             $row = $level === null ? [] : [$this->reorder(1, 'P', $quantity, $level, $ordered)];
-            $expected = $level !== null && $calculator->stockState($quantity, $level, $ordered) === 'reorder' ? 1 : 0;
+            $expected = $row !== [] && $calculator->stockState($quantity, (int) $level, $ordered) === 'reorder' ? 1 : 0;
 
             $this->assertSame($expected, $this->shape(reorder: $row)['to_reorder_count']);
         }
