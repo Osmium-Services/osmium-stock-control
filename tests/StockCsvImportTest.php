@@ -219,7 +219,7 @@ class StockCsvImportTest extends ShopDatabaseTestCase
         $result = $this->import("ID,In stock,Reorder at\n{$product},3,lots\n");
 
         $this->assertSame(10, $this->levels->get($product));
-        $this->assertCount(expectedCount: 1, haystack: $result['errors']);
+        $this->assertCount(1, $result['errors']);
     }
 
     // ── on order ────────────────────────────────────────────────────────────
@@ -337,7 +337,7 @@ class StockCsvImportTest extends ShopDatabaseTestCase
         $result = $this->import("ID,In stock,On order\n{$product},,5\n");
 
         $this->assertNull($this->levels->get($product));
-        $this->assertCount(expectedCount: 1, haystack: $result['errors']);
+        $this->assertCount(1, $result['errors']);
     }
 
     public function test_a_figure_and_units_on_order_together_start_tracking_with_both(): void
@@ -357,7 +357,7 @@ class StockCsvImportTest extends ShopDatabaseTestCase
         $result = $this->import("ID,In stock,On order,Expected date\n{$product},99,8,soon\n");
 
         $this->assertSame(10, $this->levels->get($product));
-        $this->assertCount(expectedCount: 1, haystack: $result['errors']);
+        $this->assertCount(1, $result['errors']);
     }
 
     public function test_changing_only_on_order_writes_no_stock_movement(): void

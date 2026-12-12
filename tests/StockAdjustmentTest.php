@@ -96,7 +96,7 @@ class StockAdjustmentTest extends ShopDatabaseTestCase
 
         $this->adjustment()->set(productId: $product, quantity: 4);
 
-        $this->assertCount(expectedCount: 1, haystack: $this->movementsFor($product));
+        $this->assertCount(1, $this->movementsFor($product));
     }
 
     public function test_a_changed_figure_still_records_one_entry_with_the_note(): void
@@ -107,7 +107,7 @@ class StockAdjustmentTest extends ShopDatabaseTestCase
         $this->adjustment()->set(productId: $product, quantity: 6, note: 'Delivery');
 
         $movements = $this->movementsFor($product);
-        $this->assertCount(expectedCount: 2, haystack: $movements);
+        $this->assertCount(2, $movements);
         $this->assertSame(['change_qty' => 2, 'reason' => 'manual', 'note' => 'Delivery'], $movements[1]);
     }
 
@@ -529,7 +529,7 @@ class StockAdjustmentTest extends ShopDatabaseTestCase
 
         $rows = (new \Osmium\Services\StockControl\Models\StockMovements($this->db))->forProduct($product);
 
-        $this->assertCount(expectedCount: 200, haystack: $rows);
+        $this->assertCount(200, $rows);
         $this->assertSame('Note 205', $rows[0]['note']);
     }
 

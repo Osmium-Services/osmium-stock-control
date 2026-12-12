@@ -128,7 +128,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
 
         $this->assertSame(8, $this->levels->get($kit));
         $this->assertSame(3, $this->levels->get($battery));
-        $this->assertCount(expectedCount: 2, haystack: $this->movements->forOrder($orderId));
+        $this->assertCount(2, $this->movements->forOrder($orderId));
     }
 
     public function test_marking_the_same_order_paid_again_does_not_take_stock_twice(): void
@@ -187,7 +187,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
 
         $this->baskets->addLine(basketId: $basketId, productId: $product, quantity: 2);
 
-        $this->assertCount(expectedCount: 1, haystack: $this->baskets->getLines($basketId));
+        $this->assertCount(1, $this->baskets->getLines($basketId));
     }
 
     public function test_a_kit_is_refused_when_its_chosen_part_is_short(): void
@@ -223,7 +223,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
 
         $this->baskets->addLine(basketId: $basketId, productId: $product, quantity: 500);
 
-        $this->assertCount(expectedCount: 1, haystack: $this->baskets->getLines($basketId));
+        $this->assertCount(1, $this->baskets->getLines($basketId));
     }
 
     public function test_checkout_is_refused_when_stock_fell_after_the_basket_was_filled(): void

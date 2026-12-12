@@ -78,7 +78,7 @@ final class StockOrderSummaryTest extends TestCase
             $this->movement(1, 20, 'sale', -1),
         ]);
 
-        $this->assertCount(expectedCount: 2, haystack: $summary['rows']);
+        $this->assertCount(2, $summary['rows']);
     }
 
     public function test_the_same_product_on_two_lines_keeps_each_line_apart(): void
@@ -89,7 +89,7 @@ final class StockOrderSummaryTest extends TestCase
             $this->movement(2, 10, 'return', 4),
         ]);
 
-        $this->assertCount(expectedCount: 2, haystack: $summary['rows']);
+        $this->assertCount(2, $summary['rows']);
         $this->assertTrue($summary['canReturn']); // line 1 was never returned
     }
 

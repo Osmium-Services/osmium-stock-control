@@ -130,7 +130,7 @@ final class StockCsvTest extends TestCase
     {
         $parsed = StockCsv::parse("ID,In stock\n\n7,3\n\n");
 
-        $this->assertCount(expectedCount: 1, haystack: $parsed['rows']);
+        $this->assertCount(1, $parsed['rows']);
     }
 
     public function test_spaces_around_values_are_ignored(): void

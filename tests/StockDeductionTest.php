@@ -94,7 +94,7 @@ class StockDeductionTest extends ShopDatabaseTestCase
         $this->deduction()->deductForPaidOrder($this->order([$this->item(11, $product, 3)], id: 7001));
 
         $rows = $this->movements->forOrder(7001);
-        $this->assertCount(expectedCount: 1, haystack: $rows);
+        $this->assertCount(1, $rows);
         $this->assertSame($product, (int) $rows[0]['product_id']);
         $this->assertSame(11, (int) $rows[0]['order_item_id']);
         $this->assertSame(-3, (int) $rows[0]['change_qty']);
@@ -147,7 +147,7 @@ class StockDeductionTest extends ShopDatabaseTestCase
         $this->deduction()->deductForPaidOrder($order);
 
         $this->assertSame(7, $this->levels->get($product));
-        $this->assertCount(expectedCount: 1, haystack: $this->movements->forOrder(7004));
+        $this->assertCount(1, $this->movements->forOrder(7004));
     }
 
     public function test_two_lines_of_the_same_product_are_each_deducted_and_recorded(): void
@@ -157,7 +157,7 @@ class StockDeductionTest extends ShopDatabaseTestCase
         $this->deduction()->deductForPaidOrder($this->order([$this->item(1, $product, 2), $this->item(2, $product, 3)], id: 7005));
 
         $this->assertSame(5, $this->levels->get($product));
-        $this->assertCount(expectedCount: 2, haystack: $this->movements->forOrder(7005));
+        $this->assertCount(2, $this->movements->forOrder(7005));
     }
 
     public function test_running_out_moves_the_product_to_the_out_of_stock_status(): void

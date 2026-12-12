@@ -50,7 +50,7 @@ final class StockDashboardWidgetTest extends TestCase
         ]);
 
         $this->assertSame(2, $widget['count']);
-        $this->assertCount(expectedCount: 2, haystack: $widget['lines']);
+        $this->assertCount(2, $widget['lines']);
     }
 
     public function test_a_product_that_is_already_on_order_is_not_counted_or_listed(): void
@@ -100,7 +100,7 @@ final class StockDashboardWidgetTest extends TestCase
         $widget = $this->build($rows);
 
         $this->assertSame(8, $widget['count']);
-        $this->assertCount(expectedCount: 5, haystack: $widget['lines']);
+        $this->assertCount(5, $widget['lines']);
     }
 
     public function test_a_line_says_how_many_are_left_and_the_level(): void
@@ -201,7 +201,7 @@ final class StockDashboardWidgetTest extends TestCase
         $widget = $this->overdue($rows);
 
         $this->assertSame(7, $widget['count']);
-        $this->assertCount(expectedCount: 5, haystack: $widget['lines']);
+        $this->assertCount(5, $widget['lines']);
     }
 
     public function test_an_overdue_line_links_to_set_stock_and_the_header_to_the_overdue_filter(): void
