@@ -45,7 +45,7 @@ class StockSummarySqlTest extends ShopDatabaseTestCase
 
     /**
      * @return array<int, int> ids of the products in a list result
-     * @param list<array<string, mixed>> $rows
+     * @param array<int, array<string, mixed>> $rows
      */
     private function ids(array $rows): array
     {

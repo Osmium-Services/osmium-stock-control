@@ -18,7 +18,7 @@ class StockCsv
      */
     public static function export(array $products): string
     {
-        $stream = \fopen('php://temp', 'r+');
+        $stream = \fopen('php://temp', 'r+') ?: throw new \RuntimeException('Could not open a temporary stream');
         \fputcsv(stream: $stream, fields: self::HEADER, escape: '\\');
 
         foreach ($products as $product) {
@@ -48,12 +48,12 @@ class StockCsv
     }
 
     /**
-     * @return array{error: ?string, rows: array<int, array{line: int, id: int, quantity: ?int, reorder: ?int, onOrder: ?int, expected: ?string}|array{line: int, id: int, error: string}>}
+     * @return array{error: ?string, rows: array<int, array{line: int, id: int, quantity?: ?int, reorder?: ?int, onOrder?: ?int, expected?: ?string, error?: string}>}
      *         One entry per data row. quantity or reorder null means the cell was blank (or the column is missing): leave that alone.
      */
     public static function parse(string $content): array
     {
-        $stream = \fopen('php://temp', 'r+');
+        $stream = \fopen('php://temp', 'r+') ?: throw new \RuntimeException('Could not open a temporary stream');
         \fwrite($stream, \str_starts_with($content, self::BOM) ? \substr($content, 3) : $content);
         \rewind($stream);
 
@@ -107,7 +107,7 @@ class StockCsv
     /**
      * @param list<string|null> $cells
      * @param array{id: int|false, quantity: int|false, reorder: int|false, onOrder: int|false, expected: int|false} $columns
-     * @return array<string, mixed>
+     * @return array{line: int, id: int, quantity?: ?int, reorder?: ?int, onOrder?: ?int, expected?: ?string, error?: string}
      */
     private static function readRow(array $cells, array $columns, int $line): array
     {

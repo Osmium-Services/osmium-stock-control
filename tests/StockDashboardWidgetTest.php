@@ -17,14 +17,14 @@ require_once __DIR__ . '/../models/StockDashboardWidget.php';
  */
 final class StockDashboardWidgetTest extends TestCase
 {
-    /** @return array<string, mixed> */
+    /** @return array{id: int, name: string, quantity: int, reorder_level: int, on_order_qty: ?int} */
     private function row(int $id, string $name, int $quantity, int $level, ?int $onOrder = null): array
     {
         return ['id' => $id, 'name' => $name, 'quantity' => $quantity, 'reorder_level' => $level, 'on_order_qty' => $onOrder];
     }
 
     /**
-     * @param list<array<string, mixed>> $rows
+     * @param array<int, array{id: int, name: string, quantity: int, reorder_level: int, on_order_qty?: ?int}> $rows
      * @return array<string, mixed>|null
      */
     private function build(array $rows): ?array
@@ -144,14 +144,14 @@ final class StockDashboardWidgetTest extends TestCase
 
     private const TODAY = '2026-10-10';
 
-    /** @return array<string, mixed> */
+    /** @return array{id: int, name: string, on_order_qty: ?int, expected_at: ?string} */
     private function onOrder(int $id, string $name, ?int $quantity, ?string $date): array
     {
         return ['id' => $id, 'name' => $name, 'on_order_qty' => $quantity, 'expected_at' => $date];
     }
 
     /**
-     * @param list<array<string, mixed>> $rows
+     * @param array<int, array{id: int, name: string, on_order_qty: ?int, expected_at: ?string}> $rows
      * @return array<string, mixed>|null
      */
     private function overdue(array $rows): ?array

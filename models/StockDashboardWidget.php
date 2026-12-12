@@ -39,7 +39,7 @@ class StockDashboardWidget
 
     /**
      * @return array<int, array<string, mixed>> Most urgent first: furthest below its level, then by name
-     * @param list<array<string, mixed>> $rows
+     * @param array<int, array<string, mixed>> $rows
      */
     private static function needingReorder(array $rows, StockCalculator $calculator): array
     {
@@ -109,7 +109,10 @@ class StockDashboardWidget
     private static function overdueLine(array $row, string $today): array
     {
         $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $row['expected_at']);
-        $days = (int) $date->diff(\DateTimeImmutable::createFromFormat('!Y-m-d', $today))->days;
+        $todayDate = \DateTimeImmutable::createFromFormat('!Y-m-d', $today);
+        if ($date === false || $todayDate === false) throw new \UnexpectedValueException('Overdue delivery has an unreadable date');
+
+        $days = (int) $date->diff($todayDate)->days;
 
         return [
             'text' => (string) $row['name'],

@@ -15,7 +15,7 @@ class StockOrderHooks
      * order.panels: what this order took from stock, and the return button once it is refunded.
      * An order that touched no tracked product gets no panel.
      *
-     * @param array{order: array, osmium: object} $payload
+     * @param array{order: array, osmium: \Osmium\Core\Osmium} $payload
      * @param array<string, mixed> $payload
      */
     public static function orderPanel(array $payload): string
@@ -42,7 +42,7 @@ class StockOrderHooks
     /**
      * order.action: put a refunded order's items back on the shelf. Null for actions that aren't ours.
      *
-     * @param array{action: string, orderId: int, osmium: object, admin?: object} $payload
+     * @param array{action: string, orderId: int, osmium: \Osmium\Core\Osmium, admin?: object{model: object{changelog: \Osmium\Modules\Admin\Models\Changelog}}} $payload
      * @throws \RuntimeException When the order is not refunded or has nothing to return
      * @return array<string, mixed>|null
      */

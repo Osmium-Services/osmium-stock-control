@@ -34,7 +34,7 @@ final class StockListFilterTest extends TestCase
     }
 
     /**
-     * @param list<array<string, mixed>> $products
+     * @param array<int, array<string, mixed>> $products
      * @return list<mixed>
      */
     private function ids(array $products): array

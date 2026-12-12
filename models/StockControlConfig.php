@@ -11,9 +11,11 @@ namespace Osmium\Services\StockControl\Models;
  */
 class StockControlConfig
 {
+    /** @var ?object{outOfStockStatusId: ?int, inStockStatusId: ?int} */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/osmium-stock-control.json.php';
 
+    /** @return object{outOfStockStatusId: ?int, inStockStatusId: ?int} */
     public static function get(): object
     {
         if (self::$config !== null) return self::$config;

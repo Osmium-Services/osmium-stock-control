@@ -65,7 +65,7 @@ class StockHooks
         return null;
     }
 
-    /** @param list<array<string, mixed>> $items */
+    /** @param array<int, array{product_id: int, quantity: int, parts?: array<int, array{product_id: int, quantity: int}>}> $items */
     private static function refuseIfShort(array $items, OsmiumPDO $database): void
     {
         $calculator = new StockCalculator();

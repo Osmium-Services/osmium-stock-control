@@ -17,6 +17,18 @@ final class StockCsvTest extends TestCase
 {
     private const BOM = "\xEF\xBB\xBF";
 
+    /**
+     * One cell of a parsed row; fails the test when the row has no such key.
+     *
+     * @param array{error: ?string, rows: array<int, array<string, mixed>>} $parsed
+     */
+    private function field(array $parsed, int $index, string $key): mixed
+    {
+        $this->assertArrayHasKey($key, $parsed['rows'][$index]);
+
+        return $parsed['rows'][$index][$key];
+    }
+
     /** @return array<string, mixed> */
     private function product(int $id, ?int $quantity, string $brand = 'Acme', string $model = 'Panel', string $reference = '', string $status = 'In stock', ?int $reorder = null, ?int $onOrder = null, ?string $expected = null): array
     {
@@ -64,14 +76,14 @@ final class StockCsvTest extends TestCase
     {
         $parsed = StockCsv::parse("ID,In stock\n7,\n");
 
-        $this->assertNull($parsed['rows'][0]['quantity']);
+        $this->assertNull($this->field($parsed, 0, 'quantity'));
     }
 
     public function test_zero_is_a_real_figure(): void
     {
         $parsed = StockCsv::parse("ID,In stock\n7,0\n");
 
-        $this->assertSame(0, $parsed['rows'][0]['quantity']);
+        $this->assertSame(0, $this->field($parsed, 0, 'quantity'));
     }
 
     public function test_a_file_without_an_id_column_is_refused(): void
@@ -97,7 +109,7 @@ final class StockCsvTest extends TestCase
     {
         $parsed = StockCsv::parse("Stock sheet\nID,In stock\n7,4\n");
 
-        $this->assertSame(4, $parsed['rows'][0]['quantity']);
+        $this->assertSame(4, $this->field($parsed, 0, 'quantity'));
         $this->assertSame(3, $parsed['rows'][0]['line']);
     }
 
@@ -106,7 +118,7 @@ final class StockCsvTest extends TestCase
         $parsed = StockCsv::parse("In stock,Model,ID\n9,Panel,7\n");
 
         $this->assertSame(7, $parsed['rows'][0]['id']);
-        $this->assertSame(9, $parsed['rows'][0]['quantity']);
+        $this->assertSame(9, $this->field($parsed, 0, 'quantity'));
     }
 
     public function test_a_bad_figure_is_reported_for_its_row_only(): void
@@ -114,7 +126,7 @@ final class StockCsvTest extends TestCase
         $parsed = StockCsv::parse("ID,In stock\n7,abc\n8,3\n9,-2\n10,2.5\n");
 
         $this->assertSame(['line' => 2, 'id' => 7, 'error' => "'abc' is not a whole number, zero or more"], $parsed['rows'][0]);
-        $this->assertSame(3, $parsed['rows'][1]['quantity']);
+        $this->assertSame(3, $this->field($parsed, 1, 'quantity'));
         $this->assertArrayHasKey('error', $parsed['rows'][2]);
         $this->assertArrayHasKey('error', $parsed['rows'][3]);
     }
@@ -172,21 +184,21 @@ final class StockCsvTest extends TestCase
         $parsed = StockCsv::parse("ID,In stock\n7,4\n");
 
         $this->assertNull($parsed['error']);
-        $this->assertNull($parsed['rows'][0]['reorder']);
+        $this->assertNull($this->field($parsed, 0, 'reorder'));
     }
 
     public function test_a_blank_reorder_cell_means_leave_the_level_alone(): void
     {
         $parsed = StockCsv::parse("ID,In stock,Reorder at\n7,4,\n");
 
-        $this->assertNull($parsed['rows'][0]['reorder']);
+        $this->assertNull($this->field($parsed, 0, 'reorder'));
     }
 
     public function test_a_reorder_level_of_zero_is_a_real_level(): void
     {
         $parsed = StockCsv::parse("ID,In stock,Reorder at\n7,4,0\n");
 
-        $this->assertSame(0, $parsed['rows'][0]['reorder']);
+        $this->assertSame(0, $this->field($parsed, 0, 'reorder'));
     }
 
     public function test_a_bad_reorder_level_is_reported_for_its_row(): void
@@ -196,7 +208,7 @@ final class StockCsvTest extends TestCase
         foreach ([0, 1, 2] as $index) {
             $this->assertArrayHasKey('error', $parsed['rows'][$index]);
         }
-        $this->assertSame("'lots' is not a whole number, zero or more, for Reorder at", $parsed['rows'][0]['error']);
+        $this->assertSame("'lots' is not a whole number, zero or more, for Reorder at", $this->field($parsed, 0, 'error'));
     }
 
     public function test_a_file_with_only_a_reorder_column_and_no_in_stock_column_is_still_refused(): void
@@ -219,51 +231,51 @@ final class StockCsvTest extends TestCase
     {
         $parsed = StockCsv::parse(StockCsv::export([$this->product(5, 3, onOrder: 12, expected: '2026-11-12')]));
 
-        $this->assertSame(12, $parsed['rows'][0]['onOrder']);
-        $this->assertSame('2026-11-12', $parsed['rows'][0]['expected']);
+        $this->assertSame(12, $this->field($parsed, 0, 'onOrder'));
+        $this->assertSame('2026-11-12', $this->field($parsed, 0, 'expected'));
     }
 
     public function test_the_on_order_columns_are_optional(): void
     {
         $parsed = StockCsv::parse("ID,In stock\n7,4\n");
 
-        $this->assertNull($parsed['rows'][0]['onOrder']);
-        $this->assertNull($parsed['rows'][0]['expected']);
+        $this->assertNull($this->field($parsed, 0, 'onOrder'));
+        $this->assertNull($this->field($parsed, 0, 'expected'));
     }
 
     public function test_blank_on_order_cells_mean_leave_them_alone(): void
     {
         $parsed = StockCsv::parse("ID,In stock,On order,Expected date\n7,4,,\n");
 
-        $this->assertNull($parsed['rows'][0]['onOrder']);
-        $this->assertNull($parsed['rows'][0]['expected']);
+        $this->assertNull($this->field($parsed, 0, 'onOrder'));
+        $this->assertNull($this->field($parsed, 0, 'expected'));
     }
 
     public function test_zero_on_order_is_a_real_figure(): void
     {
         $parsed = StockCsv::parse("ID,In stock,On order\n7,4,0\n");
 
-        $this->assertSame(0, $parsed['rows'][0]['onOrder']);
+        $this->assertSame(0, $this->field($parsed, 0, 'onOrder'));
     }
 
     public function test_a_uk_style_date_from_excel_is_read(): void
     {
         $parsed = StockCsv::parse("ID,In stock,On order,Expected date\n7,4,5,12/11/2026\n");
 
-        $this->assertSame('2026-11-12', $parsed['rows'][0]['expected']);
+        $this->assertSame('2026-11-12', $this->field($parsed, 0, 'expected'));
     }
 
     public function test_a_bad_on_order_figure_is_reported_for_its_row(): void
     {
         $parsed = StockCsv::parse("ID,In stock,On order\n7,4,many\n");
 
-        $this->assertSame("'many' is not a whole number, zero or more, for On order", $parsed['rows'][0]['error']);
+        $this->assertSame("'many' is not a whole number, zero or more, for On order", $this->field($parsed, 0, 'error'));
     }
 
     public function test_a_bad_date_is_reported_for_its_row(): void
     {
         $parsed = StockCsv::parse("ID,In stock,On order,Expected date\n7,4,5,soon\n");
 
-        $this->assertSame("'soon' is not a date: use YYYY-MM-DD or DD/MM/YYYY, for Expected date", $parsed['rows'][0]['error']);
+        $this->assertSame("'soon' is not a date: use YYYY-MM-DD or DD/MM/YYYY, for Expected date", $this->field($parsed, 0, 'error'));
     }
 }

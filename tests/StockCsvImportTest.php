@@ -380,6 +380,7 @@ class StockCsvImportTest extends ShopDatabaseTestCase
 
         $prefix = $this->db->tablePrefix();
         $row = $this->db->prepare(sql: "SELECT status_id FROM {$prefix}products WHERE id = :id", bindings: [':id' => $product])->single();
+        $this->assertIsArray($row);
         $this->assertSame($this->outOfStock, (int) $row['status_id']);
     }
 

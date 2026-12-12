@@ -271,7 +271,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
     /** @return array<string, mixed>|null */
     private function returnAction(int $orderId): ?array
     {
-        return StockOrderHooks::orderAction(['action' => 'return_stock', 'orderId' => $orderId, 'osmium' => $this->osmium()]);
+        return StockOrderHooks::orderAction(['action' => 'return_stock', 'orderId' => $orderId, 'osmium' => $this->osmium()]); // @phpstan-ignore argument.type (test double stands in for Osmium)
     }
 
     public function test_a_refunded_order_can_be_put_back_into_stock_once(): void
@@ -305,7 +305,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
 
     public function test_other_actions_are_left_for_other_services(): void
     {
-        $result = StockOrderHooks::orderAction(['action' => 'push_to_xero', 'orderId' => 1, 'osmium' => $this->osmium()]);
+        $result = StockOrderHooks::orderAction(['action' => 'push_to_xero', 'orderId' => 1, 'osmium' => $this->osmium()]); // @phpstan-ignore argument.type (test double stands in for Osmium)
 
         $this->assertNull($result);
     }

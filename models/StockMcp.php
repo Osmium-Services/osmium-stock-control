@@ -102,7 +102,10 @@ class StockMcp
     private static function overdueLine(array $row, string $today): array
     {
         $expected = \DateTimeImmutable::createFromFormat('!Y-m-d', (string) $row['expected_at']);
-        $days = (int) $expected->diff(\DateTimeImmutable::createFromFormat('!Y-m-d', $today))->days;
+        $todayDate = \DateTimeImmutable::createFromFormat('!Y-m-d', $today);
+        if ($expected === false || $todayDate === false) throw new \UnexpectedValueException('Overdue delivery has an unreadable date');
+
+        $days = (int) $expected->diff($todayDate)->days;
 
         return [
             'id' => (int) $row['id'],

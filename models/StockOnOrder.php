@@ -23,6 +23,8 @@ class StockOnOrder
         if ($noDate) return ['label' => "{$quantity} on order", 'state' => 'undated'];
 
         $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $expectedAt);
+        if ($date === false) return ['label' => "{$quantity} on order", 'state' => 'undated'];
+
         $overdue = $expectedAt < $today;
 
         return ['label' => "{$quantity} due " . $date->format('j M Y'), 'state' => $overdue ? 'overdue' : 'due'];

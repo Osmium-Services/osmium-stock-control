@@ -86,7 +86,9 @@ final class StockControlConfigTest extends TestCase
         $content = StockControlConfig::toContent(existing: $existing, inStockStatusId: 2, outOfStockStatusId: 3);
 
         $this->assertStringStartsWith(self::HEADER, $content);
-        $json = \json_decode(\substr($content, \strpos($content, '{')), true);
+        $jsonStart = \strpos($content, '{');
+        $this->assertIsInt($jsonStart);
+        $json = \json_decode(\substr($content, $jsonStart), true);
         $this->assertSame(['keep' => true], $json['other']);
         $this->assertSame(2, $json['stockControl']['inStockStatusId']);
     }
@@ -102,7 +104,7 @@ final class StockControlConfigTest extends TestCase
 
     // ── checking the choice ─────────────────────────────────────────────────
 
-    /** @return array<string, mixed> */
+    /** @return array{product_available: int} */
     private function statusRow(bool $available): array
     {
         return ['product_available' => $available ? 1 : 0];

@@ -23,6 +23,7 @@ class StockCsvImport
      */
     public function apply(string $content): array
     {
+        /** @var array{error: ?string, updated: int, unchanged: int, skipped: int, errors: array<int, string>} $result */
         $result = ['error' => null, 'updated' => 0, 'unchanged' => 0, 'skipped' => 0, 'errors' => []];
 
         $parsed = StockCsv::parse($content);
@@ -33,7 +34,9 @@ class StockCsvImport
             $outcome = $this->applyRow($row);
             $isError = \str_starts_with($outcome, 'Row ');
             if ($isError) $result['errors'][] = $outcome;
-            if (!$isError) $result[$outcome]++;
+            if ($outcome === 'updated') $result['updated']++;
+            if ($outcome === 'unchanged') $result['unchanged']++;
+            if ($outcome === 'skipped') $result['skipped']++;
         }
 
         return $result;

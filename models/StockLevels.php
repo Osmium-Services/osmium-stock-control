@@ -146,7 +146,10 @@ class StockLevels extends Model
      */
     public function productsWithReorderLevel(): array
     {
-        return $this->database->prepare(sql: $this->loadSqlFile('stock-level-list-reorder.sql'))->resultset();
+        /** @var array<int, array{id: int, name: string, quantity: int, reorder_level: int, on_order_qty: ?int}> $rows */
+        $rows = $this->database->prepare(sql: $this->loadSqlFile('stock-level-list-reorder.sql'))->resultset();
+
+        return $rows;
     }
 
     /**
@@ -156,7 +159,10 @@ class StockLevels extends Model
      */
     public function productsOnOrder(): array
     {
-        return $this->database->prepare(sql: $this->loadSqlFile('stock-level-list-on-order.sql'))->resultset();
+        /** @var array<int, array{id: int, name: string, on_order_qty: int, expected_at: ?string}> $rows */
+        $rows = $this->database->prepare(sql: $this->loadSqlFile('stock-level-list-on-order.sql'))->resultset();
+
+        return $rows;
     }
 
     /**
@@ -166,7 +172,10 @@ class StockLevels extends Model
      */
     public function totals(): array
     {
-        return $this->database->prepare(sql: $this->loadSqlFile('stock-level-totals.sql'))->single();
+        /** @var array{tracked: int|string, out_of_stock: int|string}|false $totals */
+        $totals = $this->database->prepare(sql: $this->loadSqlFile('stock-level-totals.sql'))->single();
+
+        return $totals ?: ['tracked' => 0, 'out_of_stock' => 0];
     }
 
     /** The product's current status id (core's products.status_id), or null if there is no such product */

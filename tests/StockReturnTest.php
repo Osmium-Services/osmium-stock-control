@@ -52,6 +52,8 @@ class StockReturnTest extends ShopDatabaseTestCase
         $prefix = $this->db->tablePrefix();
         $row = $this->db->prepare(sql: "SELECT status_id FROM {$prefix}products WHERE id = :id", bindings: [':id' => $productId])->single();
 
+        $this->assertIsArray($row);
+
         return (int) $row['status_id'];
     }
 

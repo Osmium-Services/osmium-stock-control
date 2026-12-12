@@ -23,15 +23,15 @@ final class StockCalculatorTest extends TestCase
     }
 
     /**
-     * @param list<array<string, mixed>> $parts
-     * @return array<string, mixed>
+     * @param list<array{product_id: int, quantity: int}> $parts
+     * @return array{product_id: int, quantity: int, parts: list<array{product_id: int, quantity: int}>}
      */
     private function item(int $productId, int $quantity, array $parts = []): array
     {
         return ['product_id' => $productId, 'quantity' => $quantity, 'parts' => $parts];
     }
 
-    /** @return array<string, mixed> */
+    /** @return array{product_id: int, option_value_id: null, quantity: int} */
     private function part(int $productId, int $quantity = 1): array
     {
         return ['product_id' => $productId, 'option_value_id' => null, 'quantity' => $quantity];
