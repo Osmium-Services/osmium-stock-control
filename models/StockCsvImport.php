@@ -39,7 +39,10 @@ class StockCsvImport
         return $result;
     }
 
-    /** @return string 'updated', 'unchanged', 'skipped', or an error message starting "Row N: " */
+    /**
+     * @return string 'updated', 'unchanged', 'skipped', or an error message starting "Row N: "
+     * @param array<string, mixed> $row
+     */
     private function applyRow(array $row): string
     {
         $line = (int) $row['line'];
@@ -66,7 +69,10 @@ class StockCsvImport
         return $changed ? 'updated' : 'unchanged';
     }
 
-    /** @return bool Whether anything was changed */
+    /**
+     * @return bool Whether anything was changed
+     * @param array<string, mixed> $row
+     */
     private function applyChanges(array $row, ?int $current): bool
     {
         $changed = false;
@@ -88,7 +94,11 @@ class StockCsvImport
         return $changed || $onOrderChanges;
     }
 
-    /** Whether an expected date was given for a product that will have no units on order */
+    /**
+     * Whether an expected date was given for a product that will have no units on order
+     *
+     * @param array<string, mixed> $row
+     */
     private function dateWithoutUnits(array $row): bool
     {
         $noDate = $row['expected'] === null;
@@ -99,7 +109,10 @@ class StockCsvImport
         return $units === null || $units === 0;
     }
 
-    /** @return bool Whether the on-order figures changed */
+    /**
+     * @return bool Whether the on-order figures changed
+     * @param array<string, mixed> $row
+     */
     private function applyOnOrder(array $row): bool
     {
         $nothingGiven = $row['onOrder'] === null && $row['expected'] === null;

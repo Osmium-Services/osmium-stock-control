@@ -37,6 +37,7 @@ class StockCsvImportTest extends ShopDatabaseTestCase
         $this->outOfStock = $this->statusId(available: false);
     }
 
+    /** @return array<string, mixed> */
     private function import(string $csv): array
     {
         $adjustment = new StockAdjustment($this->db, new StockCalculator(), $this->outOfStock, $this->inStock);
@@ -49,6 +50,7 @@ class StockCsvImportTest extends ShopDatabaseTestCase
         return $this->createTestProduct(['status_id' => $this->inStock]);
     }
 
+    /** @return list<array<string, mixed>> */
     private function movements(int $productId): array
     {
         $prefix = $this->db->tablePrefix();
@@ -224,6 +226,7 @@ class StockCsvImportTest extends ShopDatabaseTestCase
 
     // ── on order ────────────────────────────────────────────────────────────
 
+    /** @return array{int|null, mixed} */
     private function onOrderOf(int $productId): array
     {
         foreach ($this->levels->listProducts() as $row) {

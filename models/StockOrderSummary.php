@@ -47,6 +47,7 @@ class StockOrderSummary
         ];
     }
 
+    /** @param list<array<string, mixed>> $rows */
     private static function any(array $rows, callable $test): bool
     {
         foreach ($rows as $row) {

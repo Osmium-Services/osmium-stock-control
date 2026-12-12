@@ -83,7 +83,10 @@ class StockCsv
         return ['error' => null, 'rows' => $rows];
     }
 
-    /** @return array{id: int|false, quantity: int|false, reorder: int|false, onOrder: int|false, expected: int|false}|null null when the line is not a header at all */
+    /**
+     * @return array{id: int|false, quantity: int|false, reorder: int|false, onOrder: int|false, expected: int|false}|null null when the line is not a header at all
+     * @param list<string|null> $header
+     */
     private static function columnsOf(array $header): ?array
     {
         $names = \array_map(static fn(?string $name): string => \trim((string) $name), $header);
@@ -101,6 +104,11 @@ class StockCsv
         return ['id' => $id, 'quantity' => $quantity, 'reorder' => $reorder, 'onOrder' => $onOrder, 'expected' => $expected];
     }
 
+    /**
+     * @param list<string|null> $cells
+     * @param array{id: int|false, quantity: int|false, reorder: int|false, onOrder: int|false, expected: int|false} $columns
+     * @return array<string, mixed>
+     */
     private static function readRow(array $cells, array $columns, int $line): array
     {
         $rawId = \trim((string) ($cells[$columns['id']] ?? ''));

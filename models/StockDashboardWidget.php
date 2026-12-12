@@ -37,7 +37,10 @@ class StockDashboardWidget
         ];
     }
 
-    /** @return array<int, array<string, mixed>> Most urgent first: furthest below its level, then by name */
+    /**
+     * @return array<int, array<string, mixed>> Most urgent first: furthest below its level, then by name
+     * @param list<array<string, mixed>> $rows
+     */
     private static function needingReorder(array $rows, StockCalculator $calculator): array
     {
         $needing = \array_filter(
@@ -50,7 +53,10 @@ class StockDashboardWidget
         return $needing;
     }
 
-    /** @return array{text: string, sub: string, route: string} */
+    /**
+     * @return array{text: string, sub: string, route: string}
+     * @param array<string, mixed> $row
+     */
     private static function line(array $row): array
     {
         $quantity = (int) $row['quantity'];
@@ -96,7 +102,10 @@ class StockDashboardWidget
         ];
     }
 
-    /** @return array{text: string, sub: string, route: string} */
+    /**
+     * @return array{text: string, sub: string, route: string}
+     * @param array<string, mixed> $row
+     */
     private static function overdueLine(array $row, string $today): array
     {
         $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $row['expected_at']);

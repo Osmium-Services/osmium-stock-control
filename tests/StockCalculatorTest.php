@@ -22,11 +22,16 @@ final class StockCalculatorTest extends TestCase
         $this->calc = new StockCalculator();
     }
 
+    /**
+     * @param list<array<string, mixed>> $parts
+     * @return array<string, mixed>
+     */
     private function item(int $productId, int $quantity, array $parts = []): array
     {
         return ['product_id' => $productId, 'quantity' => $quantity, 'parts' => $parts];
     }
 
+    /** @return array<string, mixed> */
     private function part(int $productId, int $quantity = 1): array
     {
         return ['product_id' => $productId, 'option_value_id' => null, 'quantity' => $quantity];

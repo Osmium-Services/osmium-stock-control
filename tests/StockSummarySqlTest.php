@@ -43,7 +43,10 @@ class StockSummarySqlTest extends ShopDatabaseTestCase
         $this->db->prepare("UPDATE {$prefix}products SET deleted_at = NOW() WHERE id = :id", [':id' => $productId])->execute();
     }
 
-    /** @return array<int, int> ids of the products in a list result */
+    /**
+     * @return array<int, int> ids of the products in a list result
+     * @param list<array<string, mixed>> $rows
+     */
     private function ids(array $rows): array
     {
         return \array_map(static fn(array $row): int => (int) $row['id'], $rows);

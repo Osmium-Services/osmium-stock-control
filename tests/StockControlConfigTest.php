@@ -102,6 +102,7 @@ final class StockControlConfigTest extends TestCase
 
     // ── checking the choice ─────────────────────────────────────────────────
 
+    /** @return array<string, mixed> */
     private function statusRow(bool $available): array
     {
         return ['product_available' => $available ? 1 : 0];

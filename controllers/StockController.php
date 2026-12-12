@@ -108,7 +108,7 @@ class StockController extends AdminController
         $this->setView('stock/history.phtml');
     }
 
-    public function action()
+    public function action(): void
     {
         \header('Content-Type: application/json');
 
@@ -136,6 +136,7 @@ class StockController extends AdminController
         }
     }
 
+    /** @return array<string, mixed> */
     private function runImport(): array
     {
         $csrfValid = $this->admin->auth->validateCsrf();
@@ -160,6 +161,10 @@ class StockController extends AdminController
         return $result;
     }
 
+    /**
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>
+     */
     private function save(int $productId, array $input): array
     {
         $rawQuantity = \trim((string) ($input['quantity'] ?? ''));
@@ -218,6 +223,7 @@ class StockController extends AdminController
         return [$noUnits ? null : (int) $quantity, $date === '' ? null : $date];
     }
 
+    /** @return array<string, mixed> */
     private function receive(int $productId): array
     {
         $units = $this->adjustment()->receiveOnOrder($productId);
@@ -226,6 +232,7 @@ class StockController extends AdminController
         return ['success' => true, 'units' => $units];
     }
 
+    /** @return array<string, mixed> */
     private function stopTracking(int $productId): array
     {
         $this->adjustment()->stopTracking($productId);
@@ -251,6 +258,7 @@ class StockController extends AdminController
         return $_SERVER['REQUEST_METHOD'] === 'POST';
     }
 
+    /** @return array<string, mixed>|null */
     private function findProduct(int $id): ?array
     {
         foreach ((new StockLevels($this->osmium->dataSource))->listProducts() as $product) {
@@ -261,6 +269,10 @@ class StockController extends AdminController
         return null;
     }
 
+    /**
+     * @param array<string, mixed> $product
+     * @return array<string, mixed>
+     */
     private function formatProduct(array $product): array
     {
         $isTracked = $product['quantity'] !== null;
@@ -293,7 +305,11 @@ class StockController extends AdminController
         ];
     }
 
-    /** The On order cell: plain text, with a red badge once the date has passed */
+    /**
+     * The On order cell: plain text, with a red badge once the date has passed
+     *
+     * @param array<string, mixed> $onOrder
+     */
     private function onOrderHtml(array $onOrder): string
     {
         $label = \htmlspecialchars($onOrder['label']);

@@ -36,6 +36,7 @@ class StockHooks
      *
      * @param array<string, mixed> $payload productId, quantity, parts, otherLines, dataSource
      * @throws ShopOrderException
+     * @return array<string, mixed>|null
      */
     public static function basketLineCheck(array $payload): ?array
     {
@@ -55,6 +56,7 @@ class StockHooks
      *
      * @param array<string, mixed> $payload lines, dataSource
      * @throws ShopOrderException
+     * @return array<string, mixed>|null
      */
     public static function orderCheck(array $payload): ?array
     {
@@ -63,6 +65,7 @@ class StockHooks
         return null;
     }
 
+    /** @param list<array<string, mixed>> $items */
     private static function refuseIfShort(array $items, OsmiumPDO $database): void
     {
         $calculator = new StockCalculator();

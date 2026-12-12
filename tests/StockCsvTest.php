@@ -17,6 +17,7 @@ final class StockCsvTest extends TestCase
 {
     private const BOM = "\xEF\xBB\xBF";
 
+    /** @return array<string, mixed> */
     private function product(int $id, ?int $quantity, string $brand = 'Acme', string $model = 'Panel', string $reference = '', string $status = 'In stock', ?int $reorder = null, ?int $onOrder = null, ?string $expected = null): array
     {
         return ['id' => $id, 'brand_name' => $brand, 'model_name' => $model, 'reference' => $reference, 'status_label' => $status, 'quantity' => $quantity, 'reorder_level' => $reorder, 'on_order_qty' => $onOrder, 'expected_at' => $expected];

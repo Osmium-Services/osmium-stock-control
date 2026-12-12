@@ -32,6 +32,7 @@ class StockDeduction
      *
      * @param array{id: int, items: array<int, array{id: int, product_id: int, quantity: int, parts: array}>} $order As ShopOrderService::getOrder() returns it
      * @return array<int, array{order_item_id: int, product_id: int, taken: int, short: int, remaining: int}> What came off the shelf, for tracked products only
+     * @param array<string, mixed> $order
      */
     public function deductForPaidOrder(array $order): array
     {

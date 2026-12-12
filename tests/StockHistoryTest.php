@@ -14,6 +14,10 @@ require_once __DIR__ . '/../models/StockHistory.php';
  */
 final class StockHistoryTest extends TestCase
 {
+    /**
+     * @param array<string, mixed> $overrides
+     * @return array<string, mixed>
+     */
     private function movement(array $overrides = []): array
     {
         return $overrides + ['id' => 1, 'order_id' => null, 'change_qty' => 5, 'short_qty' => 0, 'reason' => 'manual', 'note' => null, 'created_at' => '2026-10-10 14:05:09'];

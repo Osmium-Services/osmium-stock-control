@@ -14,6 +14,7 @@ require_once __DIR__ . '/../models/StockListFilter.php';
  */
 final class StockListFilterTest extends TestCase
 {
+    /** @return array<string, mixed> */
     private function product(int $id, string $state, string $onOrderState = 'none'): array
     {
         return ['id' => $id, 'stock_state' => $state, 'on_order_state' => $onOrderState];
@@ -32,6 +33,10 @@ final class StockListFilterTest extends TestCase
         ];
     }
 
+    /**
+     * @param list<array<string, mixed>> $products
+     * @return list<mixed>
+     */
     private function ids(array $products): array
     {
         return \array_column($products, 'id');

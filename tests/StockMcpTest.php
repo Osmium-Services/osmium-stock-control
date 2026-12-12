@@ -16,16 +16,24 @@ require_once __DIR__ . '/../models/StockMcp.php';
  */
 final class StockMcpTest extends TestCase
 {
+    /** @return array<string, mixed> */
     private function reorder(int $id, string $name, int $quantity, int $level, ?int $onOrder = null): array
     {
         return ['id' => $id, 'name' => $name, 'quantity' => $quantity, 'reorder_level' => $level, 'on_order_qty' => $onOrder];
     }
 
+    /** @return array<string, mixed> */
     private function onOrder(int $id, string $name, int $quantity, ?string $expected): array
     {
         return ['id' => $id, 'name' => $name, 'on_order_qty' => $quantity, 'expected_at' => $expected];
     }
 
+    /**
+     * @param list<array<string, mixed>> $onOrder
+     * @param list<array<string, mixed>> $reorder
+     * @param array<string, mixed> $totals
+     * @return array<string, mixed>
+     */
     private function shape(array $reorder = [], array $onOrder = [], array $totals = ['tracked' => '10', 'out_of_stock' => '2']): array
     {
         return StockMcp::shape($totals, $reorder, $onOrder, '2026-10-11');

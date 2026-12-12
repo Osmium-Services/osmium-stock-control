@@ -13,6 +13,7 @@ class StockWidgets
      * dashboard.widgets: the "Stock to reorder" card, or null when no reorder level is in use.
      *
      * @param array{osmium: object, role: string} $payload
+     * @return array<string, mixed>|null
      */
     public static function dashboard(array $payload): ?array
     {
@@ -25,6 +26,7 @@ class StockWidgets
      * dashboard.widgets: the "Deliveries overdue" card, or null when no delivery is late.
      *
      * @param array{osmium: object, role: string} $payload
+     * @return array<string, mixed>|null
      */
     public static function overdue(array $payload): ?array
     {

@@ -61,7 +61,10 @@ class StockReturn
         }
     }
 
-    /** @return int Units put back for this sale row (0 when skipped) */
+    /**
+     * @return int Units put back for this sale row (0 when skipped)
+     * @param array<string, mixed> $sale
+     */
     private function returnSale(int $orderId, array $sale): int
     {
         $productId = (int) $sale['product_id'];

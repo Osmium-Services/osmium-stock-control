@@ -24,6 +24,7 @@ require_once __DIR__ . '/../controllers/StockController.php';
  */
 class StockImportAccessTest extends TestCase
 {
+    /** @var array<string, mixed> */
     private array $savedServer;
 
     protected function setUp(): void
@@ -38,7 +39,7 @@ class StockImportAccessTest extends TestCase
         $_FILES = [];
     }
 
-    /** @return array{redirect: ?string, data: array} */
+    /** @return array{redirect: ?string, data: array<string, mixed>} */
     private function openImportPage(bool $isAdmin): array
     {
         $osmium = new class extends Osmium {

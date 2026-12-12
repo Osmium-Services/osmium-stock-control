@@ -16,6 +16,7 @@ class StockOrderHooks
      * An order that touched no tracked product gets no panel.
      *
      * @param array{order: array, osmium: object} $payload
+     * @param array<string, mixed> $payload
      */
     public static function orderPanel(array $payload): string
     {
@@ -43,6 +44,7 @@ class StockOrderHooks
      *
      * @param array{action: string, orderId: int, osmium: object, admin?: object} $payload
      * @throws \RuntimeException When the order is not refunded or has nothing to return
+     * @return array<string, mixed>|null
      */
     public static function orderAction(array $payload): ?array
     {

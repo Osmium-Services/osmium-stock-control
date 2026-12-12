@@ -78,6 +78,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
         );
     }
 
+    /** @return array{int, int} */
     private function kitWithBatteryOption(int $batteryId): array
     {
         $kitId = $this->createTestProduct();
@@ -97,6 +98,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
         return [$kitId, (int) $this->db->lastInsertId()];
     }
 
+    /** @param list<int> $optionValueIds */
     private function pendingOrder(int $productId, int $quantity, array $optionValueIds = []): int
     {
         $basketId = $this->baskets->getOrCreateBasket('stock-e2e-' . \uniqid());
@@ -266,6 +268,7 @@ class StockHookEndToEndTest extends ShopDatabaseTestCase
         return (object) ['dataSource' => $this->db];
     }
 
+    /** @return array<string, mixed>|null */
     private function returnAction(int $orderId): ?array
     {
         return StockOrderHooks::orderAction(['action' => 'return_stock', 'orderId' => $orderId, 'osmium' => $this->osmium()]);

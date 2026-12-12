@@ -53,6 +53,10 @@ class StockDeductionTest extends ShopDatabaseTestCase
         return (int) $row['status_id'];
     }
 
+    /**
+     * @param list<int> $partProductIds
+     * @return array<string, mixed>
+     */
     private function item(int $id, int $productId, int $quantity, array $partProductIds = []): array
     {
         return [
@@ -63,6 +67,10 @@ class StockDeductionTest extends ShopDatabaseTestCase
         ];
     }
 
+    /**
+     * @param list<array<string, mixed>> $items
+     * @return array<string, mixed>
+     */
     private function order(array $items, int $id = 5001): array
     {
         return ['id' => $id, 'items' => $items];

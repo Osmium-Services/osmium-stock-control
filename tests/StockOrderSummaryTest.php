@@ -15,6 +15,7 @@ require_once __DIR__ . '/../models/StockOrderSummary.php';
  */
 final class StockOrderSummaryTest extends TestCase
 {
+    /** @return array<string, mixed> */
     private function movement(int $item, int $product, string $reason, int $change, int $short = 0): array
     {
         return [

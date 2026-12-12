@@ -58,6 +58,7 @@ class StockAdjustmentTest extends ShopDatabaseTestCase
         return (int) $row['status_id'];
     }
 
+    /** @return list<array<string, mixed>> */
     private function movementsFor(int $productId): array
     {
         $prefix = $this->db->tablePrefix();
@@ -295,6 +296,7 @@ class StockAdjustmentTest extends ShopDatabaseTestCase
 
     // ── on order ────────────────────────────────────────────────────────────
 
+    /** @return array{int|null, mixed} */
     private function onOrderOf(int $productId): array
     {
         foreach ($this->levels->listProducts() as $row) {
@@ -394,6 +396,7 @@ class StockAdjustmentTest extends ShopDatabaseTestCase
 
     // ── receiving a delivery ────────────────────────────────────────────────
 
+    /** @return array{int|null, int|null} */
     private function shelfAndOnOrder(int $productId): array
     {
         return [$this->levels->get($productId), $this->onOrderOf($productId)[0]];
